@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Developer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8080/api/v1/developers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Alice Example\",\n  \"email\":\"alice@example.com\",\n  \"phoneNumber\":\"+1-555-0100\",\n  \"bio\":\"Backend developer\",\n  \"city\":\"Boston\",\n  \"linkedInUrl\":\"https://linkedin.com/in/alice\",\n  \"gitHubUrl\":\"alice\",\n  \"yearsOfExperience\":3.5,\n  \"skills\":[\"Java\",\"Spring Boot\"]\n}"
+        }
+      }
+    },
+    {"name":"Get All Developers","request":{"method":"GET","url":"http://localhost:8080/api/v1/developers"}},
+    {"name":"Get Developer","request":{"method":"GET","url":"http://localhost:8080/api/v1/developers/1"}},
+    {"name":"Search Developers","request":{"method":"GET","url":"http://localhost:8080/api/v1/developers/search?skill=Java"}},
+    {"name":"PUT Developer","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/v1/developers/1","body":{"mode":"raw","raw":"{\n  \"name\":\"Alice Example\",\n  \"email\":\"alice@example.com\",\n  \"phoneNumber\":\"+1-555-0100\",\n  \"bio\":\"Updated developer bio\",\n  \"city\":\"Boston\",\n  \"linkedInUrl\":\"https://linkedin.com/in/alice\",\n  \"gitHubUrl\":\"alice\",\n  \"yearsOfExperience\":4.0,\n  \"skills\":[\"Java\"]\n}"}}},
+    {"name":"PATCH Developer","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/v1/developers/1","body":{"mode":"raw","raw":"{\"bio\":\"Partially updated\",\"city\":null}"}}},
+    {
+      "name":"Create Project",
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/v1/projects","body":{"mode":"raw","raw":"{\n  \"title\":\"DevConnect Portal\",\n  \"description\":\"A developer collaboration portal\",\n  \"status\":\"OPEN\",\n  \"ownerId\":1,\n  \"memberIds\":[1]\n}"}}
+    },
+    {"name":"Get All Projects","request":{"method":"GET","url":"http://localhost:8080/api/v1/projects"}},
+    {"name":"Get Project","request":{"method":"GET","url":"http://localhost:8080/api/v1/projects/1"}},
+    {"name":"PUT Project","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/v1/projects/1","body":{"mode":"raw","raw":"{\n  \"title\":\"DevConnect Portal\",\n  \"description\":\"Updated project description\",\n  \"status\":\"IN_PROGRESS\",\n  \"ownerId\":1,\n  \"memberIds\":[1]\n}"}}},
+    {"name":"PATCH Project","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/api/v1/projects/1","body":{"mode":"raw","raw":"{\"description\":\"Partially updated\",\"memberIds\":null}"}}},
+    {"name":"Search Projects","request":{"method":"GET","url":"http://localhost:8080/api/v1/projects/search?skill=Java"}},
+    {"name":"Get Projects by Developer","request":{"method":"GET","url":"http://localhost:8080/api/v1/projects/developer/1"}}
+  ]
+}
